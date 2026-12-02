@@ -1,5 +1,5 @@
 /**
- * PM2 ecosystem for CartScout API.
+ * PM2 ecosystem for CartScout.
  * Env vars are merged from /opt/cartscout/cartscout.env (override with CARTSCOUT_HOME).
  */
 /* eslint-disable @typescript-eslint/no-require-imports */
@@ -43,7 +43,7 @@ module.exports = {
     {
       name: 'cartscout-api',
       cwd: serverRoot,
-      script: 'dist/index.js',
+      script: 'dist/server/src/index.js',
       interpreter: 'node',
       instances: 1,
       exec_mode: 'fork',

@@ -14,5 +14,8 @@ server/data/
 web-build
 
 # Native (prebuild / local builds)
-apps/mobile/ios
-apps/mobile/android
+apps/app/ios
+apps/app/android
+
+# iCloud: keep dependencies out of sync
+*.nosync
