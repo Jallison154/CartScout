@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# CartScout API — Ubuntu install / update / reinstall (Proxmox VM, LAN dev).
+# CartScout server + web app — Ubuntu install / update / reinstall (Proxmox VM on your LAN).
 # Target tree: /opt/cartscout (monorepo with server/)
 #
 # Node.js: this project uses node:sqlite (DatabaseSync), which requires Node.js 22+.
@@ -136,28 +136,18 @@ ensure_env_file() {
 }
 
 npm_install_and_build() {
-  if [[ "$REPO_ROOT" == "$SERVER_DIR" ]]; then
-    if [[ -f "$SERVER_DIR/package-lock.json" ]]; then
-      (cd "$SERVER_DIR" && npm ci && npm run build)
-    else
-      echo "No server/package-lock.json — npm install (prefer full monorepo with root package-lock.json)."
-      (cd "$SERVER_DIR" && npm install && npm run build)
-    fi
-  else
-    [[ -f "$REPO_ROOT/package-lock.json" ]] || die "missing $REPO_ROOT/package-lock.json — use full CartScout monorepo clone"
-    # Install server + web workspaces so `npm run build --workspace=@cartscout/web` works (not server-only).
-    (cd "$REPO_ROOT" && npm ci -w @cartscout/server -w @cartscout/web && npm run build -w @cartscout/server)
-  fi
+  [[ -f "$REPO_ROOT/package-lock.json" ]] || die "missing $REPO_ROOT/package-lock.json — use a full CartScout clone"
+  echo "Installing dependencies…"
+  (cd "$REPO_ROOT" && npm ci)
+  echo "Building server…"
+  (cd "$REPO_ROOT" && npm run build -w @cartscout/server)
+  echo "Building web app (served by the API on the same port)…"
+  (cd "$REPO_ROOT" && npm run build:web) || echo "WARNING: web app build failed — the API still works for the iPhone app."
 }
 
 clean_node_modules() {
   echo "Removing node_modules…"
-  rm -rf "$REPO_ROOT/node_modules"
-  if [[ "$REPO_ROOT" != "$SERVER_DIR" ]]; then
-    rm -rf "$SERVER_DIR/node_modules"
-    rm -rf "$REPO_ROOT/apps/web/node_modules"
-    rm -rf "$REPO_ROOT/apps/mobile/node_modules"
-  fi
+  rm -rf "$REPO_ROOT/node_modules" "$SERVER_DIR/node_modules" "$REPO_ROOT/apps/app/node_modules" "$REPO_ROOT/packages/shared/node_modules"
 }
 
 git_pull_if_present() {
@@ -179,8 +169,8 @@ pm2_start_or_reload() {
 }
 
 warn_secret() {
-  if [[ -f "$ENV_TARGET" ]] && grep -q '^JWT_ACCESS_SECRET=change-me' "$ENV_TARGET" 2>/dev/null; then
-    echo "WARNING: Edit JWT_ACCESS_SECRET in $ENV_TARGET (placeholder still in use)."
+  if [[ -f "$ENV_TARGET" ]] && ! grep -q '^ANTHROPIC_API_KEY=.' "$ENV_TARGET" 2>/dev/null; then
+    echo "Tip: add ANTHROPIC_API_KEY (receipt reading) and KROGER_CLIENT_ID/SECRET (live prices) to $ENV_TARGET, then: pm2 restart $PM2_APP_NAME"
   fi
 }
 

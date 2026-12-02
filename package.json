@@ -7,8 +7,10 @@
     "server"
   ],
   "scripts": {
-    "mobile": "npm run start --workspace=@cartscout/mobile",
-    "web": "npm run dev --workspace=@cartscout/web",
-    "server": "npm run dev --workspace=@cartscout/server"
+    "server": "npm run dev --workspace=@cartscout/server",
+    "app": "npm run start --workspace=@cartscout/app",
+    "web": "npm run web --workspace=@cartscout/app",
+    "build:web": "npm run build:web --workspace=@cartscout/app",
+    "test": "npm test --workspace=@cartscout/server"
   }
 }
