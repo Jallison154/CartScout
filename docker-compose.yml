@@ -1,0 +1,20 @@
+# CartScout for Docker / Portainer (Git stack).
+# Update: push to this branch, then "Pull and redeploy" in Portainer.
+# The database, receipt photos and login secret live in DATA_PATH on the host,
+# which must be writable by uid 1000.
+services:
+  cartscout:
+    build: .
+    pull_policy: build
+    container_name: ${CONTAINER_NAME:-cartscout}
+    restart: unless-stopped
+    ports:
+      - "${BIND_IP:-0.0.0.0}:4000:4000"
+    environment:
+      # Optional: receipt reading and Kroger live prices stay off when unset.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-}
+      KROGER_CLIENT_ID: ${KROGER_CLIENT_ID:-}
+      KROGER_CLIENT_SECRET: ${KROGER_CLIENT_SECRET:-}
+    volumes:
+      - ${DATA_PATH:-/opt/cartscout/data}:/data

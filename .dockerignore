@@ -1,0 +1,14 @@
+.git
+**/node_modules
+**/dist
+**/.expo
+**/web-build
+**/.env
+**/.env.*
+*.env
+data
+server/data
+apps/app/ios
+apps/app/android
+*.log
+.DS_Store

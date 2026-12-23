@@ -1,0 +1,66 @@
+{
+  "expo": {
+    "name": "CartScout",
+    "slug": "cartscout",
+    "scheme": "cartscout",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F6F7F2",
+      "dark": { "backgroundColor": "#0E1411" }
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.cartscout.app",
+      "buildNumber": "1",
+      "config": { "usesNonExemptEncryption": false },
+      "infoPlist": {
+        "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true, "NSAllowsArbitraryLoads": true },
+        "NSLocalNetworkUsageDescription": "CartScout connects to your household's CartScout server on your home network."
+      }
+    },
+    "android": {
+      "package": "com.cartscout.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#1F6F4A",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "usesCleartextTraffic": true,
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "name": "CartScout",
+      "shortName": "CartScout",
+      "themeColor": "#1F6F4A",
+      "backgroundColor": "#F6F7F2"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-secure-store",
+      "expo-font",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "CartScout uses the camera to scan barcodes and photograph receipts so it can track prices for you.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "CartScout reads receipt photos you choose so it can save the prices on them."
+        }
+      ]
+    ],
+    "experiments": { "typedRoutes": true }
+  }
+}
